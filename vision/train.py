@@ -1,7 +1,10 @@
+
 import torch
 import torch.nn as nn
 from sklearn.metrics import f1_score
 from pathlib import Path
+import json
+
 
 def freeze_bn_stats(model):
 
@@ -13,11 +16,13 @@ def freeze_bn_stats(model):
                    for p in module.parameters()):
 
                 module.eval()
-                
+
+
 def train_one_epoch(model, train_loader, criterion, optimizer, device):
 
     model.train()
     freeze_bn_stats(model)
+
     running_loss = 0.0
     correct = 0
     total = 0
@@ -46,10 +51,10 @@ def train_one_epoch(model, train_loader, criterion, optimizer, device):
         total += labels.size(0)
 
     epoch_loss = running_loss / total
-
     epoch_accuracy = correct / total
 
     return epoch_loss, epoch_accuracy
+
 
 def validate_one_epoch(model, val_loader, criterion, device):
 
@@ -100,17 +105,45 @@ def validate_one_epoch(model, val_loader, criterion, device):
 
 def fit(model, train_loader, val_loader,
         criterion, optimizer, device,
-        save_path, epochs=10):
+        save_path, epochs=10, resume=False):
 
     model.to(device)
 
     history = []
     best_f1 = -1.0
+    start_epoch = 0
 
     save_path = Path(save_path)
     save_path.parent.mkdir(parents=True, exist_ok=True)
 
-    for epoch in range(epochs):
+    history_path = save_path.parent / "history.json"
+    last_path = save_path.parent / "last.pt"
+
+    # Resume training
+    if resume:
+
+        checkpoint = torch.load(
+            last_path,
+            map_location=device,
+            weights_only=True
+        )
+
+        model.load_state_dict(
+            checkpoint["model_state_dict"]
+        )
+
+        optimizer.load_state_dict(
+            checkpoint["optimizer_state_dict"]
+        )
+
+        start_epoch = checkpoint["epoch"]
+        best_f1 = checkpoint["best_f1"]
+        history = checkpoint["history"]
+
+        print(f"Resuming from Epoch {start_epoch + 1}")
+
+    # Training loop
+    for epoch in range(start_epoch, epochs):
 
         train_loss, train_acc = train_one_epoch(
             model, train_loader, criterion,
@@ -121,6 +154,8 @@ def fit(model, train_loader, val_loader,
             model, val_loader, criterion, device
         )
 
+        val_f1 = float(val_f1)
+
         history.append({
             "epoch": epoch + 1,
             "train_loss": train_loss,
@@ -130,19 +165,38 @@ def fit(model, train_loader, val_loader,
             "val_macro_f1": val_f1
         })
 
+        # Save best model
         if val_f1 > best_f1:
+
             best_f1 = val_f1
 
             torch.save(model.state_dict(), save_path)
 
             print(f"Best model saved: F1 = {best_f1:.4f}")
 
+        # Save last checkpoint
+        torch.save({
+            "epoch": epoch + 1,
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "best_f1": best_f1,
+            "history": history
+        }, last_path)
+
+        # Save training history
+        with open(history_path, "w", encoding="utf-8") as file:
+            json.dump(history, file, indent=4)
+
+        # Print epoch results
         print(f"Epoch {epoch + 1}/{epochs}")
         print(f"Train Loss: {train_loss:.4f}")
         print(f"Train Accuracy: {train_acc:.2%}")
         print(f"Val Loss: {val_loss:.4f}")
         print(f"Val Accuracy: {val_acc:.2%}")
         print(f"Val Macro-F1: {val_f1:.4f}")
+        print(f"Training history saved: {history_path}")
+        print(f"Last checkpoint saved: {last_path}")
         print("-" * 40)
 
     return history
+    
