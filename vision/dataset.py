@@ -122,6 +122,15 @@ def resolve_normalization(mode, train_df, root):
         raise ValueError(f"Unknown normalization: {mode}")
     return {"mode": mode, "mean": list(mean), "std": list(std)}
 
+def calculate_sample_weights(train_df):
+    cell_counts = train_df.groupby(["source", "label"]).size()
+
+    return torch.as_tensor([
+        SOURCE_SHARES[row.source] / len(CLASS_NAMES)
+        / cell_counts.loc[(row.source, row.label)]
+        for row in train_df.itertuples(index=False)
+    ], dtype=torch.double)
+
 
 def build_dataloaders(processed_dir, *, normalization=None,
                       use_imagenet_normalization=None, batch_size=32,
@@ -142,11 +151,7 @@ def build_dataloaders(processed_dir, *, normalization=None,
     train_dataset.normalization = stats
     val_dataset.normalization = stats
 
-    cell_counts = train_df.groupby(["source", "label"]).size()
-    sample_weights = torch.as_tensor([
-        SOURCE_SHARES[row.source] / len(CLASS_NAMES) / cell_counts.loc[(row.source, row.label)]
-        for row in train_df.itertuples(index=False)
-    ], dtype=torch.double)
+    sample_weights = calculate_sample_weights(train_df)
     sampler = WeightedRandomSampler(sample_weights, num_samples=len(train_dataset),
                                     replacement=True, generator=torch.Generator().manual_seed(seed))
     loader_kwargs = dict(batch_size=batch_size, num_workers=num_workers,
