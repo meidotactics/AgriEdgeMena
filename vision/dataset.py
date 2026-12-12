@@ -10,6 +10,11 @@ from torchvision import transforms as T
 CLASS_NAMES = ["Healthy", "Late Blight", "Leaf Mold"]
 CLASS_TO_IDX = {label: i for i, label in enumerate(CLASS_NAMES)}
 SOURCE_SHARES = {"PlantVillage": 0.70, "Pakistan": 0.30}
+NORMALIZATION_BY_MODEL = {"custom_cnn": "dataset", "mobilenet": "imagenet", "resnet": "imagenet", "yolo": "none"}
+FIXED_NORMALIZATION = {
+    "imagenet": ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225)),
+    "none": ((0., 0., 0.), (1., 1., 1.)),
+}
 
 
 class AgriEdgeDataset(Dataset):
@@ -75,9 +80,8 @@ def build_transforms(mean, std):
     return train_transform, eval_transform
 
 
-def build_dataloaders(processed_dir, *, use_imagenet_normalization,
-                      batch_size=32, num_workers=2, seed=42):
-    """Use the frozen manifest; return train and validation loaders only."""
+def load_manifest_splits(processed_dir):
+    """Validate the manifest and return the original train/validation rows."""
     root = Path(processed_dir)
     manifest = pd.read_csv(root / "manifest_preprocessed.csv")
     required = {"filepath", "label", "source", "final_split", "split_group_id", "processed_sha256"}
@@ -106,13 +110,37 @@ def build_dataloaders(processed_dir, *, use_imagenet_normalization,
         if missing_files:
             raise FileNotFoundError(f"Missing {split} images: {missing_files[:5]}")
 
-    if use_imagenet_normalization:
-        mean, std = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
-    else:
+    return train_df, val_df
+
+
+def resolve_normalization(mode, train_df, root):
+    if mode == "dataset":
         mean, std = calculate_train_statistics(train_df, root)
-    train_transform, eval_transform = build_transforms(mean, std)
+    elif mode in FIXED_NORMALIZATION:
+        mean, std = FIXED_NORMALIZATION[mode]
+    else:
+        raise ValueError(f"Unknown normalization: {mode}")
+    return {"mode": mode, "mean": list(mean), "std": list(std)}
+
+
+def build_dataloaders(processed_dir, *, normalization=None,
+                      use_imagenet_normalization=None, batch_size=32,
+                      num_workers=2, seed=42):
+    """Build shared loaders. Legacy boolean supported for older notebooks."""
+    if normalization is None:
+        if use_imagenet_normalization is None:
+            raise ValueError("Specify normalization explicitly")
+        normalization = "imagenet" if use_imagenet_normalization else "dataset"
+    elif use_imagenet_normalization is not None:
+        raise ValueError("Specify only one normalization option")
+    root = Path(processed_dir)
+    train_df, val_df = load_manifest_splits(root)
+    stats = resolve_normalization(normalization, train_df, root)
+    train_transform, eval_transform = build_transforms(stats["mean"], stats["std"])
     train_dataset = AgriEdgeDataset(train_df, root, train_transform)
     val_dataset = AgriEdgeDataset(val_df, root, eval_transform)
+    train_dataset.normalization = stats
+    val_dataset.normalization = stats
 
     cell_counts = train_df.groupby(["source", "label"]).size()
     sample_weights = torch.as_tensor([

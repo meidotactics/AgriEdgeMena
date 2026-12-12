@@ -4,7 +4,7 @@ from torch import nn
 from ultralytics import YOLO
 from ultralytics.nn.modules import Classify
 
-from vision.dataset import CLASS_NAMES, build_dataloaders, build_transforms
+from vision.dataset import CLASS_NAMES
 
 
 class YOLOClassifier(nn.Module):
@@ -35,17 +35,3 @@ class YOLOClassifier(nn.Module):
         if not isinstance(output, torch.Tensor) or output.ndim != 2 or output.shape[1] != len(CLASS_NAMES):
             raise RuntimeError('Unexpected YOLO classifier output.')
         return output
-
-
-def build_yolo_dataloaders(processed_dir, batch_size=32, num_workers=2, seed=42):
-    """Reuse the audited splits and sampler; use YOLO's [0, 1] input scale."""
-    train_loader, val_loader = build_dataloaders(
-        processed_dir=processed_dir,
-        use_imagenet_normalization=True,
-        batch_size=batch_size, num_workers=num_workers, seed=seed,
-    )
-    # No workers have started yet. Preserve augmentation, change only normalization.
-    train_transform, val_transform = build_transforms((0., 0., 0.), (1., 1., 1.))
-    train_loader.dataset.transform = train_transform
-    val_loader.dataset.transform = val_transform
-    return train_loader, val_loader
