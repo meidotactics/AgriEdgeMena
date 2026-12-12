@@ -92,7 +92,7 @@ def validate_one_epoch(model, val_loader, criterion, device):
 
 
 def fit(model, train_loader, val_loader, criterion, optimizer, device,
-        save_path, epochs=10, resume=False):
+        save_path, epochs=10, resume=False, scheduler=None):
     model.to(device)
     history = []
     best_f1 = -1.0
@@ -102,12 +102,31 @@ def fit(model, train_loader, val_loader, criterion, optimizer, device,
     history_path = save_path.parent / "history.json"
     last_path = save_path.parent / "last.pt"
     selection_metric = "field_aware_macro_f1"
+    scheduler_type = type(scheduler).__name__ if scheduler is not None else None
+
+    if scheduler is not None and scheduler.optimizer is not optimizer:
+        raise ValueError("Scheduler must use the same optimizer as fit().")
+    if isinstance(scheduler, torch.optim.lr_scheduler.CosineAnnealingLR):
+        if epochs > scheduler.T_max:
+            raise ValueError("epochs must not exceed CosineAnnealingLR T_max.")
 
     if resume:
         checkpoint = torch.load(last_path, map_location=device, weights_only=True)
         if checkpoint.get("selection_metric") != selection_metric:
             raise ValueError("Checkpoint uses a different selection metric. Start a new run.")
+        scheduler_state = checkpoint.get("scheduler_state_dict")
+        if (scheduler is None) != (scheduler_state is None):
+            raise ValueError("Scheduler configuration mismatch. Start a new run.")
+        if checkpoint.get("scheduler_type") != scheduler_type:
+            raise ValueError("Scheduler type mismatch. Start a new run.")
+        if isinstance(scheduler, torch.optim.lr_scheduler.CosineAnnealingLR):
+            if (scheduler_state["T_max"] != scheduler.T_max or
+                    scheduler_state["eta_min"] != scheduler.eta_min or
+                    scheduler_state["base_lrs"] != scheduler.base_lrs):
+                raise ValueError("Cosine scheduler settings mismatch. Start a new run.")
         model.load_state_dict(checkpoint["model_state_dict"])
+        if scheduler is not None:
+            scheduler.load_state_dict(scheduler_state)
         optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
         start_epoch = checkpoint["epoch"]
         best_f1 = checkpoint["best_f1"]
@@ -115,6 +134,8 @@ def fit(model, train_loader, val_loader, criterion, optimizer, device,
         print(f"Resuming from Epoch {start_epoch + 1}")
 
     for epoch in range(start_epoch, epochs):
+        # Record the LR actually used during this epoch, before stepping.
+        learning_rate = float(optimizer.param_groups[0]["lr"])
         train_loss, train_acc = train_one_epoch(
             model, train_loader, criterion, optimizer, device
         )
@@ -124,6 +145,7 @@ def fit(model, train_loader, val_loader, criterion, optimizer, device,
         val_f1 = metrics[selection_metric]
         history.append({
             "epoch": epoch + 1,
+            "learning_rate": learning_rate,
             "train_loss": train_loss,
             "train_accuracy": train_acc,
             "val_loss": val_loss,
@@ -138,10 +160,18 @@ def fit(model, train_loader, val_loader, criterion, optimizer, device,
             torch.save(model.state_dict(), save_path)
             print(f"Best model saved: Field-Aware F1 = {best_f1:.4f}")
 
+        # Update once per epoch, before saving the next epoch's LR/state.
+        if scheduler is not None:
+            scheduler.step()
+
         torch.save({
             "epoch": epoch + 1,
             "model_state_dict": model.state_dict(),
             "optimizer_state_dict": optimizer.state_dict(),
+            "scheduler_type": scheduler_type,
+            "scheduler_state_dict": (
+                scheduler.state_dict() if scheduler is not None else None
+            ),
             "best_f1": best_f1,
             "selection_metric": selection_metric,
             "history": history
@@ -151,6 +181,7 @@ def fit(model, train_loader, val_loader, criterion, optimizer, device,
             json.dump(history, file, indent=4)
 
         print(f"Epoch {epoch + 1}/{epochs}")
+        print(f"Learning Rate: {learning_rate:.8f}")
         print(f"Train Loss: {train_loss:.4f}")
         print(f"Train Accuracy: {train_acc:.2%}")
         print(f"Val Loss: {val_loss:.4f}")
