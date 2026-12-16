@@ -1,0 +1,16 @@
+Selected by mean validation average precision: logistic_balanced
+Provisional validation F2 threshold: 0.362317
+Test: TN=0, FP=165, FN=1, TP=34
+Unhealthy recall 95% exact interval: 0.851 to 0.999
+ROC AUC 0.5255, average precision 0.1959
+Constant score AP 0.1750, AUC 0.5
+Always healthy accuracy 0.8250, recall 0
+Always unhealthy precision 0.1750, recall 1
+              precision    recall  f1-score   support
+
+     healthy     0.0000    0.0000    0.0000       165
+   unhealthy     0.1709    0.9714    0.2906        35
+
+    accuracy                         0.1700       200
+   macro avg     0.0854    0.4857    0.1453       200
+weighted avg     0.0299    0.1700    0.0509       200
