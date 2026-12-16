@@ -1,4 +1,10 @@
 torch
 torchvision
 ultralytics
-scikit-learn
+scikit-learn==1.10.0
+pandas
+joblib
+fastapi>=0.115
+pydantic>=2
+python-multipart
+uvicorn

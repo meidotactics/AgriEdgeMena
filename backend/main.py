@@ -9,6 +9,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
 
+from backend.plant_health_api import router as plant_health_router
 from backend.agriedge import assess_watering
 from backend.agriedge.knowledge import KnowledgeError
 from vision.dataset import CLASS_NAMES, build_transforms
@@ -89,13 +90,16 @@ app = FastAPI(
 )
 
 
+app.include_router(plant_health_router)
+
+
 @app.get("/")
 def home():
     return {
         "message": "Agri-Edge MENA Vision + Knowledge API",
         "model": "YOLO26n-cls",
         "run": "run_02",
-        "endpoints": ["/health", "/predict", "/assessments/watering"]
+        "endpoints": ["/health", "/predict", "/assessments/watering", "/assessments/plant-health"]
     }
 
 

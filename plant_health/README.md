@@ -17,3 +17,19 @@ python -m venv .venv
 
 The desktop tool accepts six numeric readings and displays saved out-of-fold predictions for recorded plants.
 The saved models and results are intended for experimentation.
+
+## FastAPI
+
+From the repository root install the root requirements and run
+`python -m uvicorn backend.main:app`. Open /docs and try
+`POST /assessments/plant-health` with this JSON body:
+
+```json
+{"answers":{"temperature_c":22.9,"humidity_percent":57.91,"soil_moisture_percent":52.23,"soil_ph":6.58,"nutrient_level":58.43,"light_intensity_lux":23270.55}}
+```
+
+This example returns Healthy (1). A decision score at or above the threshold
+returns Unhealthy (0). The score is an SVM margin. The simulated dataset
+has no deficiency cause labels, so nutrient_deficiency_cause is always null.
+The nutrient reading uses the training dataset scale, whose unit is unspecified.
+Missing or invalid readings return HTTP 422.
