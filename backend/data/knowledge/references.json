@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "note": "IDs 1-9 are transcribed from the spec's source register (section 10). 'verified' means transcribed from that register; the URLs were not re-opened here. Sources 6-9 (nutrient and UI sources) are not cited by any watering rule. 'SPEC' is the design specification itself, used only for scope / fallback rules that make no agronomic claim.",
+  "references": [
+    {
+      "id": "1",
+      "title": "Irrigation Strategies for Vegetables",
+      "organization": "University of Minnesota Extension",
+      "type": "Extension publication",
+      "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/irrigation-strategies-for-vegetables",
+      "used_for": [
+        "Root-zone moisture assessment",
+        "Irrigation management",
+        "Drainage and soil moisture context",
+        "Consistent moisture management"
+      ],
+      "verified": true
+    },
+    {
+      "id": "2",
+      "title": "Watering the Vegetable Garden",
+      "organization": "University of Minnesota Extension",
+      "type": "Extension publication",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-the-vegetable-garden",
+      "used_for": [
+        "Soil moisture inspection",
+        "Watering decisions",
+        "Monitoring soil moisture"
+      ],
+      "verified": true
+    },
+    {
+      "id": "3",
+      "title": "FAO Irrigation and Drainage Paper 56 — Introduction to evapotranspiration",
+      "organization": "Food and Agriculture Organization (FAO)",
+      "type": "Technical publication",
+      "url": "https://www.fao.org/4/X0490E/x0490e04.htm",
+      "used_for": [
+        "Temperature, radiation, humidity and wind as water-demand factors; no ET calculation proposed"
+      ],
+      "verified": true
+    },
+    {
+      "id": "4",
+      "title": "Wilting of vegetable plants",
+      "organization": "University of Maryland Extension",
+      "type": "Extension publication",
+      "url": "https://extension.umd.edu/resource/wilting-vegetable-plants",
+      "used_for": [
+        "Transient heat wilt, drought and poor drainage/root stress"
+      ],
+      "verified": true
+    },
+    {
+      "id": "5",
+      "title": "Key to common problems of tomatoes",
+      "organization": "University of Maryland Extension",
+      "type": "Diagnostic reference",
+      "url": "https://extension.umd.edu/resource/key-common-problems-tomatoes",
+      "used_for": [
+        "Disease and non-disease alternatives; symptom overlap"
+      ],
+      "verified": true
+    },
+    {
+      "id": "6",
+      "title": "Tomato troubles",
+      "organization": "Mississippi State University Extension",
+      "type": "Extension publication",
+      "url": "https://extension.msstate.edu/publications/tomato-troubles-common-problems-tomatoes",
+      "used_for": [
+        "N general yellowing, K marginal discoloration and Mg interveinal yellowing"
+      ],
+      "verified": true
+    },
+    {
+      "id": "7",
+      "title": "Fertilizer management for vegetable production",
+      "organization": "University of Florida IFAS",
+      "type": "Extension publication",
+      "url": "https://ask.ifas.ufl.edu/publication/cv296",
+      "used_for": [
+        "N/K/Mg symptom patterns and nutrient management context; do not import fertilizer rates"
+      ],
+      "verified": true
+    },
+    {
+      "id": "8",
+      "title": "Using leaf tissue analysis for high tunnel tomato nutrient management",
+      "organization": "Penn State Extension",
+      "type": "Extension publication",
+      "url": "https://extension.psu.edu/using-leaf-tissue-analysis-for-high-tunnel-tomato-nutrient-management",
+      "used_for": [
+        "Tissue testing and confirmation of nutrient status"
+      ],
+      "verified": true
+    },
+    {
+      "id": "9",
+      "title": "Forms and session state",
+      "organization": "Streamlit documentation",
+      "type": "Software documentation",
+      "url": "https://docs.streamlit.io/develop/concepts/architecture/forms",
+      "used_for": [
+        "Widget update behavior; see also session state documentation"
+      ],
+      "verified": true
+    },
+    {
+      "id": "SPEC",
+      "title": "Agri-Edge MENA design specification V4 (07 Dec 2026)",
+      "organization": "SIC AI Capstone team",
+      "type": "Internal design specification",
+      "url": null,
+      "used_for": [
+        "Scope gate (tomato, soil only)",
+        "Fallback status for unmatched answers"
+      ],
+      "verified": true
+    }
+  ]
+}

@@ -1,6 +1,0 @@
-{
-  "version": "v4.0-foundation",
-  "status": "placeholder",
-  "notes": "UI copy is currently defined in agriedge/i18n.py from Figma references. Rule/advice translations will be added in later sections.",
-  "languages": ["en", "ar"]
-}
