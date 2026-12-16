@@ -152,11 +152,21 @@ def _field_issues(facts: Mapping[str, Any], issues: list, scope_only: bool) -> l
             add(i.field, "missing", i.message)
         elif i.severity == "error":
             add(i.field, "invalid" if i.code == "INVALID_VALUE" else "contradiction", i.message)
+    
+    # Don't report a field as unknown if it already has
+    # a more specific validation issue (missing, invalid, etc.).
+    reported_fields = {item.field for item in out}
+
     codes = _SCOPE_FIELDS if scope_only else _CORE_FIELDS
     for code in codes:
         value = facts.get(code)
-        if value == UNKNOWN_CODE:
-            add(code, "unknown", f"{FIELD_BY_CODE[code].title}: not sure / not checked (kept as unknown).")
+        if value == UNKNOWN_CODE and code not in reported_fields:
+            add(
+                code,
+                "unknown",
+                f"{FIELD_BY_CODE[code].title}: not sure / not checked (kept as unknown)."
+            )
+
     if scope_only:
         for code, ok in (("C01", facts.get("C01") == "tomato"), ("C02", facts.get("C02") in
                          load_knowledge().modules["watering"].scope["supported_systems"])):

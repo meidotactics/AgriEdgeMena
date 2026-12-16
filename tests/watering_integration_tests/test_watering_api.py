@@ -80,3 +80,29 @@ def test_missing_answers_are_reported_instead_of_fabricated():
     assert result["status_id"] == "WR01"
     assert result["missing_or_conflicting_fields"]
     assert any(issue["code"] == "MISSING" for issue in result["validation_issues"])
+def test_missing_field_is_not_duplicated_as_unknown():
+    response = client.post(
+        "/assessments/watering",
+        json={
+            "answers": {
+                "C01": "tomato",
+                "C02": "open_field",
+                "W01": "dry",
+                "W02": "below_surface_near_roots",
+                # W03 متروك عمداً بدون إجابة
+                "W04": "no",
+            }
+        },
+    )
+
+    assert response.status_code == 200
+    result = response.json()["result"]
+
+    entries = [
+        item
+        for item in result["missing_or_conflicting_fields"]
+        if item["field"] == "W03"
+    ]
+
+    assert len(entries) == 1
+    assert entries[0]["kind"] == "missing"
