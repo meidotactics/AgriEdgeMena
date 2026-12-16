@@ -1,0 +1,7 @@
+{
+  "version": "v4.0-foundation",
+  "status": "placeholder",
+  "notes": "Section 1 foundation only. No agronomic rules loaded.",
+  "watering_rules": [],
+  "nutrient_rules": []
+}
