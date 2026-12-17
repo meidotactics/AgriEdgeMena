@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "modules": {
+    "watering": {
+      "rule_version": "2.0.0",
+      "execution_policy": "Ordered primary rules: the first rule whose condition is true wins. Context rules and conflict checks are evaluated independently afterwards and can add warnings or an escalation step but can never change the primary status.",
+      "scope": {
+        "crop": "tomato",
+        "supported_systems": ["open_field", "soil_greenhouse", "soil_container"],
+        "excluded_systems": ["hydroponic_soilless"]
+      },
+      "primary_rules": [
+        {
+          "id": "WR01",
+          "priority": 1,
+          "status": "unsupported",
+          "title": "Unsupported crop or growing system",
+          "condition": {"any": [
+            {"field": "C01", "ne": "tomato"},
+            {"field": "C02", "not_in": ["open_field", "soil_greenhouse", "soil_container"]}
+          ]},
+          "reason": "The crop is not confirmed as tomato, or the growing system is not confirmed as soil-based.",
+          "steps": [
+            {"id": "WR01.S1", "text": "This tool covers tomato plants grown in soil only: open field, soil-grown greenhouse or soil-filled container."},
+            {"id": "WR01.S2", "text": "No watering guidance is given for this case."}
+          ],
+          "caution": "Do not apply the soil-based watering rules to other crops or to hydroponic / soilless systems.",
+          "applies_context": false,
+          "source_ids": ["SPEC"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "WR02",
+          "priority": 2,
+          "status": "excess_moisture_risk",
+          "title": "Excess moisture risk",
+          "condition": {"any": [
+            {"field": "W03", "eq": "standing_water"},
+            {"field": "W01", "eq": "very_wet_saturated"}
+          ]},
+          "reason": "Standing water, or a root zone reported as very wet, means more water could harm the roots. A very wet report is enough on its own, even if only the surface was checked.",
+          "steps": [
+            {"id": "WR02.S1", "text": "Do not add water for now."},
+            {"id": "WR02.S2", "text": "Inspect drainage and the condition of the roots."},
+            {"id": "WR02.S3", "text": "Recheck the root zone after the drainage inspection."}
+          ],
+          "caution": "No other answer (heat, wind, wilting, growth stage) can turn this result into a watering recommendation.",
+          "pin_first_step": true,
+          "source_ids": ["1", "4"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "WR03",
+          "priority": 3,
+          "status": "insufficient_evidence",
+          "title": "Insufficient root-zone evidence",
+          "condition": {"any": [
+            {"field": "W01", "eq": "not_sure"},
+            {"field": "W02", "in": ["surface_only", "not_sure"]}
+          ]},
+          "reason": "Root-zone moisture is unknown, or it was not checked below the surface. Surface appearance does not show moisture around the roots.",
+          "steps": [
+            {"id": "WR03.S1", "text": "Check the soil below the surface, close to the roots, at several representative points."},
+            {"id": "WR03.S2", "text": "Do not decide about watering from how the soil surface looks."}
+          ],
+          "caution": "Do not recommend irrigation from surface dryness or from weather alone.",
+          "source_ids": ["1", "2"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "WR04",
+          "priority": 4,
+          "status": "conflicting_evidence",
+          "title": "Conflicting moisture and drainage evidence",
+          "condition": {"all": [
+            {"field": "W01", "eq": "dry"},
+            {"field": "W03", "eq": "slow"}
+          ]},
+          "reason": "A dry root zone together with slow drainage may mean uneven moisture or contradictory observations.",
+          "steps": [
+            {"id": "WR04.S1", "text": "Check moisture at several points around the plant."},
+            {"id": "WR04.S2", "text": "Check how the soil drains."},
+            {"id": "WR04.S3", "text": "Do not irrigate automatically until these checks agree."}
+          ],
+          "caution": "Standing water is handled earlier by the excess moisture rule.",
+          "source_ids": ["1", "2"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "WR05",
+          "priority": 5,
+          "status": "possible_watering_need",
+          "title": "Possible watering need",
+          "condition": {"all": [
+            {"field": "W01", "eq": "dry"},
+            {"field": "W02", "eq": "below_surface_near_roots"},
+            {"field": "W03", "eq": "normal"}
+          ]},
+          "reason": "The root zone was checked below the surface and reported dry, drainage is normal, and there is no excess-water signal.",
+          "steps": [
+            {"id": "WR05.S1", "text": "Confirm the dryness by checking the root zone at another point."},
+            {"id": "WR05.S2", "text": "If dryness is confirmed, irrigate the root zone appropriately."},
+            {"id": "WR05.S3", "text": "Monitor how the soil responds afterwards."}
+          ],
+          "caution": "No dose, volume or schedule is given by this tool.",
+          "source_ids": ["1", "2"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "WR06",
+          "priority": 6,
+          "status": "recheck_before_watering",
+          "title": "Recheck before watering",
+          "condition": {"any": [
+            {"all": [{"field": "W01", "eq": "dry"}, {"field": "W03", "eq": "not_sure"}]},
+            {"field": "W01", "eq": "slightly_moist"},
+            {"all": [
+              {"field": "W01", "eq": "adequately_moist"},
+              {"field": "W04", "eq": "no"},
+              {"field": "W03", "in": ["slow", "not_sure"]}
+            ]}
+          ]},
+          "reason": "The answers do not establish a reliable watering need: the root zone is only slightly moist, or drainage is unclear.",
+          "steps": [
+            {"id": "WR06.S1", "text": "Check root-zone moisture and drainage again before deciding whether to water."},
+            {"id": "WR06.S2", "text": "Keep monitoring instead of assuming a precise watering need."}
+          ],
+          "caution": "Do not infer a watering requirement from incomplete evidence.",
+          "source_ids": ["1", "2"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "WR07",
+          "priority": 7,
+          "status": "possible_other_stress",
+          "title": "Possible other plant stress",
+          "condition": {"all": [
+            {"field": "W01", "eq": "adequately_moist"},
+            {"any": [
+              {"field": "W04", "eq": "severe"},
+              {"all": [{"field": "W04", "eq": "mild"}, {"field": "W05", "eq": "persistent_all_day"}]}
+            ]}
+          ]},
+          "reason": "Severe or all-day wilting despite adequately moist soil may point to a cause other than lack of water.",
+          "steps": [
+            {"id": "WR07.S1", "text": "Inspect the roots, the drainage and the plant for signs of disease."},
+            {"id": "WR07.S2", "text": "Do not assume that more water will fix the wilting."},
+            {"id": "WR07.S3", "text": "Seek agronomic advice if the wilting persists."}
+          ],
+          "caution": "This tool does not diagnose the cause.",
+          "source_ids": ["4", "5"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "WR08",
+          "priority": 8,
+          "status": "possible_heat_stress",
+          "title": "Possible temporary heat stress",
+          "condition": {"all": [
+            {"field": "W01", "eq": "adequately_moist"},
+            {"field": "W04", "eq": "mild"},
+            {"field": "W05", "eq": "midday_recovers"}
+          ]},
+          "reason": "Mild wilting only at midday that recovers, with an adequately moist root zone, can be a temporary heat response.",
+          "steps": [
+            {"id": "WR08.S1", "text": "Look at the plant again during the cooler hours of the day."},
+            {"id": "WR08.S2", "text": "Do not add water automatically while the root zone is adequately moist."}
+          ],
+          "caution": "If the wilting stops recovering in cooler hours, treat it as a new observation and repeat the assessment.",
+          "source_ids": ["4"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "WR09",
+          "priority": 9,
+          "status": "no_immediate_need_indicated",
+          "title": "No immediate watering need indicated",
+          "condition": {"all": [
+            {"field": "W01", "eq": "adequately_moist"},
+            {"field": "W04", "eq": "no"},
+            {"field": "W03", "eq": "normal"}
+          ]},
+          "reason": "The root zone is adequately moist, there is no wilting and drainage is normal.",
+          "steps": [
+            {"id": "WR09.S1", "text": "Keep monitoring root-zone moisture."},
+            {"id": "WR09.S2", "text": "Check again when growing conditions change."}
+          ],
+          "caution": "This does not mean watering will not be needed later.",
+          "source_ids": ["1", "2"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "WR10",
+          "priority": 10,
+          "status": "uncertain",
+          "title": "Uncertain assessment",
+          "condition": {"always": true},
+          "reason": "The answers are incomplete or do not match a supported pattern.",
+          "steps": [
+            {"id": "WR10.S1", "text": "Review the answers and repeat the root-zone moisture, drainage and wilting checks."},
+            {"id": "WR10.S2", "text": "No watering decision is made from incomplete or unmatched information."}
+          ],
+          "caution": "Do not force a diagnosis or a watering recommendation.",
+          "source_ids": ["SPEC"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        }
+      ],
+      "context_rules": [
+        {
+          "id": "CW01",
+          "title": "Higher environmental water demand",
+          "condition": {"any": [
+            {"field": "W09", "in": ["30_34", "35_plus"]},
+            {"field": "W10", "eq": "low"},
+            {"field": "W11", "eq": "full_direct_sun"},
+            {"field": "W12", "eq": "strong"}
+          ]},
+          "warning": {"id": "CW01.W1", "text": "Hot, dry-air, sunny or windy conditions can dry the soil faster. Check root-zone moisture more closely. These conditions alone do not show that watering is needed."},
+          "source_ids": ["3"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "CW02",
+          "title": "Dry despite recent irrigation",
+          "condition": {"all": [
+            {"field": "W01", "eq": "dry"},
+            {"field": "W06", "in": ["within_24_hours", "one_to_two_days"]}
+          ]},
+          "warning": {"id": "CW02.W1", "text": "The soil is reported dry even though it was irrigated recently. Inspect how the irrigation water is delivered (blocked drippers, uneven distribution, leaks)."},
+          "source_ids": ["1", "2"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "CW03",
+          "title": "Sensitive growth stage",
+          "condition": {"field": "C03", "in": ["flowering", "fruiting_ripening"]},
+          "warning": {"id": "CW03.W1", "text": "During flowering and fruiting, consistent root-zone moisture matters. Keep checking it regularly."},
+          "source_ids": ["1"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "CW04",
+          "title": "Severe symptoms or warning signs",
+          "condition": {"any": [
+            {"field": "W04", "eq": "severe"},
+            {"field": "W15", "has_any": ["rapid_decline", "dark_lesions", "stem_damage", "nearby_plants_affected"]}
+          ]},
+          "warning": {"id": "CW04.W1", "text": "Severe wilting or warning signs were reported. This tool does not diagnose the cause."},
+          "escalate": true,
+          "escalation_step": {"id": "CW04.S1", "text": "Get a prompt expert (agronomist) assessment of the plant, in addition to the guidance below."},
+          "source_ids": ["4", "5"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "CW05",
+          "title": "Irrigation delivery problem reported",
+          "condition": {"field": "W14", "in": ["blocked_or_uneven", "leaks"]},
+          "warning": {"id": "CW05.W1", "text": "A possible irrigation delivery problem was reported. Inspect the irrigation system before changing how much water is applied."},
+          "source_ids": ["1", "2"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        },
+        {
+          "id": "CW06",
+          "title": "Cool, humid or shaded conditions do not prove adequate moisture",
+          "condition": {"any": [
+            {"field": "W09", "in": ["lt_15", "15_24"]},
+            {"field": "W10", "eq": "high"},
+            {"field": "W11", "eq": "mostly_shade"}
+          ]},
+          "warning": {"id": "CW06.W1", "text": "Cool, humid or shaded conditions do not show that the root zone has enough water. Judge moisture from the root zone, not from the weather."},
+          "source_ids": ["3"],
+          "version": "2.0.0",
+          "review_status": "draft_pending_expert_review"
+        }
+      ],
+      "conflict_checks": [
+        {
+          "id": "CF01",
+          "fields": ["W01", "W03"],
+          "condition": {"all": [{"field": "W01", "eq": "dry"}, {"field": "W03", "eq": "standing_water"}]},
+          "detail": "A dry root zone conflicts with standing water.",
+          "warning": {"id": "CF01.W1", "text": "Dry soil and standing water were both reported, which do not fit together. Check several points before deciding anything."},
+          "suppress_warning_for": [],
+          "source_ids": ["1", "2"]
+        },
+        {
+          "id": "CF02",
+          "fields": ["W01", "W03"],
+          "condition": {"all": [{"field": "W01", "eq": "dry"}, {"field": "W03", "eq": "slow"}]},
+          "detail": "A dry root zone conflicts with slow drainage.",
+          "warning": {"id": "CF02.W1", "text": "Dry soil and slow drainage were both reported, which may mean uneven moisture. Check several points."},
+          "suppress_warning_for": ["WR04"],
+          "source_ids": ["1", "2"]
+        }
+      ]
+    }
+  }
+}

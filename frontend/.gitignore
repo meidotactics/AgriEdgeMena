@@ -1,0 +1,32 @@
+# Python / virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Test / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Streamlit local secrets / local config
+.streamlit/secrets.toml
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build / packaging artifacts
+*.egg-info/
+dist/
+build/
+
+# Temporary / QA outputs
+_qa/
+*.log
+tmp/

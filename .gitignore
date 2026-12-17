@@ -315,3 +315,11 @@ Desktop.ini
 *.pid
 tmp/
 temp/
+
+# Machine Learning
+*.pt
+*.pth
+*.onnx
+*.safetensors
+checkpoints/
+runs/
