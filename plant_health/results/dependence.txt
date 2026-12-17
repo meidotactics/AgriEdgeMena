@@ -1,7 +1,0 @@
-Score >=70 matches status in 1000/1000 rows.
-unhealthy Spearman correlations: {'Temperature_C': 0.0587, 'Humidity_%': -0.014, 'Soil_Moisture_%': 0.0498, 'Soil_pH': -0.0043, 'Nutrient_Level': -0.0081, 'Light_Intensity_lux': -0.0083}
-unhealthy RBF dependence gamma=0.0833, permutation p=0.2905, Bonferroni p=1.0000
-unhealthy RBF dependence gamma=0.3333, permutation p=0.2810, Bonferroni p=1.0000
-score Spearman correlations: {'Temperature_C': -0.0306, 'Humidity_%': -0.0086, 'Soil_Moisture_%': -0.0373, 'Soil_pH': 0.0076, 'Nutrient_Level': 0.0075, 'Light_Intensity_lux': 0.0113}
-score RBF dependence gamma=0.0833, permutation p=0.9315, Bonferroni p=1.0000
-score RBF dependence gamma=0.3333, permutation p=0.9415, Bonferroni p=1.0000
