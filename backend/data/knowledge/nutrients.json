@@ -1,0 +1,653 @@
+{
+  "source": "Agri-Edge MENA V4, sections 05-07, 07 Dec 2026",
+  "questions": [
+    {
+      "code": "C01",
+      "field": "crop",
+      "title": "Crop",
+      "required": true,
+      "multiple": false,
+      "options": [
+        {
+          "value": "tomato",
+          "label": "Tomato"
+        },
+        {
+          "value": "other_crop",
+          "label": "Other crop"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "C02",
+      "field": "growing_system",
+      "title": "Growing system",
+      "required": true,
+      "multiple": false,
+      "options": [
+        {
+          "value": "open_field",
+          "label": "Open field"
+        },
+        {
+          "value": "soil_greenhouse",
+          "label": "Soil-grown greenhouse"
+        },
+        {
+          "value": "soil_container",
+          "label": "Soil-filled container"
+        },
+        {
+          "value": "hydroponic_soilless",
+          "label": "Hydroponic / soilless"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "C03",
+      "field": "growth_stage",
+      "title": "Growth stage",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "seedling",
+          "label": "Seedling"
+        },
+        {
+          "value": "vegetative",
+          "label": "Vegetative"
+        },
+        {
+          "value": "flowering",
+          "label": "Flowering"
+        },
+        {
+          "value": "fruiting_ripening",
+          "label": "Fruiting / ripening"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "C04",
+      "field": "soil_type",
+      "title": "Soil type",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "sandy",
+          "label": "Sandy"
+        },
+        {
+          "value": "loamy",
+          "label": "Loamy"
+        },
+        {
+          "value": "clay",
+          "label": "Clay"
+        },
+        {
+          "value": "mixed_other",
+          "label": "Mixed / other"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N01",
+      "title": "Abnormal leaf symptoms?",
+      "required": true,
+      "multiple": false,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N02",
+      "title": "Which leaves showed symptoms first?",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "older_lower",
+          "label": "Older lower"
+        },
+        {
+          "value": "younger_upper",
+          "label": "Younger upper"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N03",
+      "title": "Leaf colors",
+      "required": false,
+      "multiple": true,
+      "options": [
+        {
+          "value": "normal_green",
+          "label": "Normal green"
+        },
+        {
+          "value": "pale_green",
+          "label": "Pale green"
+        },
+        {
+          "value": "yellow",
+          "label": "Yellow"
+        },
+        {
+          "value": "brown_gray",
+          "label": "Brown gray"
+        },
+        {
+          "value": "purple_reddish",
+          "label": "Purple reddish"
+        },
+        {
+          "value": "mixed_other",
+          "label": "Mixed other"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N04",
+      "title": "Discoloration pattern",
+      "required": false,
+      "multiple": true,
+      "options": [
+        {
+          "value": "whole_leaf",
+          "label": "Whole leaf"
+        },
+        {
+          "value": "between_veins",
+          "label": "Between veins"
+        },
+        {
+          "value": "edges_tips",
+          "label": "Edges tips"
+        },
+        {
+          "value": "distinct_spots",
+          "label": "Distinct spots"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N05",
+      "title": "Vein color relative to tissue",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "greener",
+          "label": "Greener"
+        },
+        {
+          "value": "also_pale_yellow",
+          "label": "Also pale yellow"
+        },
+        {
+          "value": "brown_dark",
+          "label": "Brown dark"
+        },
+        {
+          "value": "normal_green",
+          "label": "Normal green"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N06",
+      "title": "Leaf margins",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "yellow",
+          "label": "Yellow"
+        },
+        {
+          "value": "brown_dry_scorched",
+          "label": "Brown dry scorched"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N07",
+      "title": "Leaf tips",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "yellow",
+          "label": "Yellow"
+        },
+        {
+          "value": "dry_brown",
+          "label": "Dry brown"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N08",
+      "title": "Leaf shape",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "curled_rolled",
+          "label": "Curled rolled"
+        },
+        {
+          "value": "distorted_new_growth",
+          "label": "Distorted new growth"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N09",
+      "title": "Plant growth",
+      "required": true,
+      "multiple": false,
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "slow_stunted",
+          "label": "Slow stunted"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N10",
+      "title": "Stem condition",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "thin",
+          "label": "Thin"
+        },
+        {
+          "value": "damaged_discolored",
+          "label": "Damaged discolored"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N11",
+      "title": "Disease-like lesions or fungal growth",
+      "required": true,
+      "multiple": true,
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "dark_spots",
+          "label": "Dark spots"
+        },
+        {
+          "value": "fuzzy_growth",
+          "label": "Fuzzy growth"
+        },
+        {
+          "value": "water_soaked_patches",
+          "label": "Water soaked patches"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N12",
+      "title": "Extent of symptoms",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "few_old_leaves",
+          "label": "Few old leaves"
+        },
+        {
+          "value": "many_on_one_plant",
+          "label": "Many on one plant"
+        },
+        {
+          "value": "several_plants",
+          "label": "Several plants"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N13",
+      "title": "Progression",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "stable",
+          "label": "Stable"
+        },
+        {
+          "value": "gradually_spreading",
+          "label": "Gradually spreading"
+        },
+        {
+          "value": "rapidly_worsening",
+          "label": "Rapidly worsening"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N14",
+      "title": "Current root-zone moisture",
+      "required": true,
+      "multiple": false,
+      "options": [
+        {
+          "value": "dry",
+          "label": "Dry"
+        },
+        {
+          "value": "slightly_moist",
+          "label": "Slightly moist"
+        },
+        {
+          "value": "adequately_moist",
+          "label": "Adequately moist"
+        },
+        {
+          "value": "very_wet_saturated",
+          "label": "Very wet saturated"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N15",
+      "title": "Drainage",
+      "required": true,
+      "multiple": false,
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "standing_water",
+          "label": "Standing water"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N16",
+      "title": "Last fertilizer application",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "within_7_days",
+          "label": "Within 7 days"
+        },
+        {
+          "value": "8_to_30_days",
+          "label": "8 to 30 days"
+        },
+        {
+          "value": "over_30_days",
+          "label": "Over 30 days"
+        },
+        {
+          "value": "never",
+          "label": "Never"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N17",
+      "title": "Possible salt or fertilizer stress",
+      "required": false,
+      "multiple": true,
+      "options": [
+        {
+          "value": "heavy_application_or_spill",
+          "label": "Heavy application or spill"
+        },
+        {
+          "value": "white_crust",
+          "label": "White crust"
+        },
+        {
+          "value": "neither",
+          "label": "Neither"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N18",
+      "title": "Tested soil pH",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "low",
+          "label": "Low"
+        },
+        {
+          "value": "suitable",
+          "label": "Suitable"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    {
+      "code": "N19",
+      "title": "Soil or tissue testing",
+      "required": false,
+      "multiple": false,
+      "options": [
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "results_unclear",
+          "label": "Results unclear"
+        },
+        {
+          "value": "expert_reviewed",
+          "label": "Expert reviewed"
+        },
+        {
+          "value": "not_sure",
+          "label": "Not sure"
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "NR01": {
+      "title": "Insufficient information or unsupported context",
+      "next_step": "Check crop, soil system and missing observations.",
+      "title_ar": "معلومات غير كافية أو حالة خارج النطاق",
+      "next_step_ar": "تحقق من المحصول ونظام الزراعة والملاحظات الناقصة."
+    },
+    "NR02": {
+      "title": "Possible root or water stress",
+      "next_step": "Check root moisture and drainage first.",
+      "title_ar": "إجهاد محتمل في الجذور أو الري",
+      "next_step_ar": "افحص رطوبة الجذور والصرف أولاً."
+    },
+    "NR03": {
+      "title": "Possible disease or other stress",
+      "next_step": "Investigate lesions, injury and salt exposure promptly.",
+      "title_ar": "مرض أو إجهاد آخر محتمل",
+      "next_step_ar": "تحقق سريعاً من الآفات وتضرر الساق والملوحة."
+    },
+    "NR04": {
+      "title": "Possible nitrogen-related symptoms",
+      "next_step": "Check roots and nutrition and confirm with testing.",
+      "title_ar": "أعراض محتملة لنقص النيتروجين",
+      "next_step_ar": "افحص الجذور والتغذية وأكد السبب بالتحليل."
+    },
+    "NR05": {
+      "title": "Possible potassium-related symptoms",
+      "next_step": "Check moisture and salts and confirm with testing.",
+      "title_ar": "أعراض محتملة لنقص البوتاسيوم",
+      "next_step_ar": "افحص الرطوبة والملوحة وأكد السبب بالتحليل."
+    },
+    "NR06": {
+      "title": "Possible magnesium-related symptoms",
+      "next_step": "Check roots and confirm with a soil or tissue test.",
+      "title_ar": "أعراض محتملة لنقص المغنيسيوم",
+      "next_step_ar": "افحص الجذور وأكد السبب بتحليل التربة أو الأنسجة."
+    },
+    "NR07": {
+      "title": "Other possible nutrient availability issue",
+      "next_step": "Seek expert assessment of new growth.",
+      "title_ar": "مشكلة محتملة أخرى في توفر المغذيات",
+      "next_step_ar": "اطلب تقييم مختص للنموات الحديثة."
+    },
+    "NR08": {
+      "title": "Mixed or nonspecific signs",
+      "next_step": "Recheck symptom onset and seek assessment.",
+      "title_ar": "أعراض مختلطة أو غير محددة",
+      "next_step_ar": "راجع بداية الأعراض واستشر مختصاً."
+    },
+    "NR09": {
+      "title": "No obvious supported signs",
+      "next_step": "Monitor changes. Nutrient sufficiency remains unconfirmed.",
+      "title_ar": "لا توجد علامات واضحة ضمن الأنماط المدعومة",
+      "next_step_ar": "راقب التغيرات. كفاية المغذيات غير مؤكدة."
+    }
+  }
+}
